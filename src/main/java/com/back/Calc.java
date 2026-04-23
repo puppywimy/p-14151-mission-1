@@ -1,8 +1,9 @@
 package com.back;
 
+import java.util.Arrays;
+
 public class Calc {
     protected static int run(String expression) {
-        if (expression.equals("1 + 1")) return 2;
-        return -999999;
+        return Arrays.stream(expression.split(" \\+ ")).mapToInt(Integer::parseInt).sum();
     }
 }
